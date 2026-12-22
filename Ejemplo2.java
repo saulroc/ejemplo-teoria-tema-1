@@ -12,12 +12,19 @@ import java.io.*;
 public class Ejemplo2 {
 	public static void main(String[] args) throws IOException {
 
-		Process p = new ProcessBuilder("CMD", "/C", "PInGs", "8.8.8.8").start();
-		//Process p = new ProcessBuilder("CMD", "/C", "ping", "8.8.8.8").start();
+		Process p1 = new ProcessBuilder("CMD", "/C", "PInGs", "8.8.8.8").start();
+		Process p2 = new ProcessBuilder("CMD", "/C", "tasklist").start();
 		//Process p = new ProcessBuilder("CMD", "/C", "tasklist").start();
 		//Process p = new ProcessBuilder("CMD", "/C", "cmd /C tasklist | find \"notepad\"").start();
 		//Process p = new ProcessBuilder("CMD", "/C", "dir c:\\users").start();
 		
+		
+		leerProceso(p1);
+		leerProceso(p2);				
+		
+	}
+
+	private static void leerProceso(Process p)  {
 		try {
 
 			InputStream is = p.getInputStream();
@@ -41,7 +48,7 @@ public class Ejemplo2 {
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
-				
+
 		InputStream is = p.getErrorStream();
 		InputStreamReader isr = new InputStreamReader(is);
 		BufferedReader br = new BufferedReader(isr);
@@ -53,6 +60,7 @@ public class Ejemplo2 {
 		
 		
 		}
+
 	}
 
 }// Ejemplo2
