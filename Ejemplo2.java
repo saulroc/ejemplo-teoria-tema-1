@@ -12,7 +12,7 @@ import java.io.*;
 public class Ejemplo2 {
 	public static void main(String[] args) throws IOException {
 
-		Process p = new ProcessBuilder("CMD", "/C", "PInG", "8.8.8.8").start();
+		Process p = new ProcessBuilder("CMD", "/C", "PInGs", "8.8.8.8").start();
 		//Process p = new ProcessBuilder("CMD", "/C", "ping", "8.8.8.8").start();
 		//Process p = new ProcessBuilder("CMD", "/C", "tasklist").start();
 		//Process p = new ProcessBuilder("CMD", "/C", "cmd /C tasklist | find \"notepad\"").start();
