@@ -34,7 +34,6 @@ public class Ejemplo2 {
 		}
 
 		// COMPROBACION DE ERROR - 0 bien - 1 mal
-		/*
 		int exitVal;
 		try {
 			exitVal = p.waitFor();
@@ -42,8 +41,7 @@ public class Ejemplo2 {
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
-		*/
-		
+				
 		InputStream is = p.getErrorStream();
 		InputStreamReader isr = new InputStreamReader(is);
 		BufferedReader br = new BufferedReader(isr);
